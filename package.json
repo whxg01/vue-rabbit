@@ -12,6 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "element-plus": "^2.11.2",
     "git": "^0.1.5",
     "vue": "^3.5.18"
   },
