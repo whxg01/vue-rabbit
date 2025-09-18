@@ -1,31 +1,23 @@
-<script setup>
-import { useRouter, useRoute } from 'vue-router';
-import parentSlot from './components/parentSlot.vue';
-
-const router = useRouter()
-router.push('./login/user/user')
-console.log(useRoute().fullPath)
-</script>
-
 <template>
-  <parentSlot />
-  <div>
-    <el-icon :size="20">
-      <Edit />
-    </el-icon>
-    <el-icon :size="20">
-      <search />
-    </el-icon>
-    <el-icon :size="20" style="color: red;">
-      <share />
-    </el-icon>
-  </div>
-  <RouterLink to="/">首页</RouterLink>
-  <RouterLink to="/login/user/user">登录页</RouterLink>
-  <!-- //路由出口 -->
-  <nav>
-    <RouterView></RouterView>
-  </nav>
+  <p>当前路由地址为:{{ route.fullPath }}</p>
+  <input type="text" v-model="search">
 </template>
 
-<style scoped></style>
+<script setup>
+import { computed, onMounted, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+const route = useRoute()
+const router = useRouter()
+onMounted(() => {
+  console.log('路由对象：', route)
+  console.log('路由器实例：', router)
+})
+const search = computed({
+  get() {
+    return route.query.a ?? ''
+  },
+  set(home) {
+    router.replace({ query: { home } })
+  }
+})
+</script>

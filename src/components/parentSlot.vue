@@ -3,6 +3,10 @@ import NameSlot from './NameSlot.vue';
 
 </script>
 <template>
+    <div class="calendar">
+        <el-calendar></el-calendar>
+    </div>
+
     <NameSlot>
         <template v-slot:header>
             <div class="container">
@@ -15,8 +19,8 @@ import NameSlot from './NameSlot.vue';
                     <input type="password">
                 </div>
                 <div class="flex">
-                    <button>确认</button>
-                    <button>取消</button>
+                    <el-button type="danger" size="large">确认</el-button>
+                    <el-button type="success" size="large">取消</el-button>
                 </div>
             </div>
         </template>
@@ -43,8 +47,7 @@ import NameSlot from './NameSlot.vue';
     margin: 0 auto;
 }
 
-.container button,
-input {
+.container input {
     padding: 0.5em 1em;
 }
 
@@ -56,5 +59,14 @@ input {
 
 input:focus {
     outline-color: rgb(2, 163, 163);
+}
+
+button {
+    padding: 0.5em 2em;
+}
+
+.calendar {
+    width: 500px;
+    height: 300px;
 }
 </style>
