@@ -1,23 +1,42 @@
 <template>
-  <p>当前路由地址为:{{ route.fullPath }}</p>
-  <input type="text" v-model="search">
+
+  <div class="container">
+
+
+    <div class="nav_list wpx">
+      <shouyedaohang class="header1" />
+    </div>
+    <div>
+      <Breadcrumb />
+    </div>
+    <div>
+      <RouterView />
+    </div>
+  </div>
+
 </template>
 
-<script setup>
-import { computed, onMounted, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-const route = useRoute()
-const router = useRouter()
-onMounted(() => {
-  console.log('路由对象：', route)
-  console.log('路由器实例：', router)
-})
-const search = computed({
-  get() {
-    return route.query.a ?? ''
-  },
-  set(home) {
-    router.replace({ query: { home } })
-  }
-})
+<script lang="ts" setup>
+import Breadcrumb from './components/breadcrumb.vue';
+import HomeProduct from './components/HomeProduct.vue';
+import shouyedaohang from './components/shouyedaohang.vue';
 </script>
+
+<style scoped>
+.container {
+  width: 80%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.nav_list {
+  background-color: antiquewhite;
+}
+
+.wpx {
+
+  padding: 0.5em 2em;
+}
+</style>
